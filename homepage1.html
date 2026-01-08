@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/jpg" href="images/YENEPOYA_LOGO.webp">
+    <title>Yenepoya College - Home</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+
+        /* Reset and base */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background: #fff;
+            min-height: 100vh;
+        }
+
+        /* New Top Bar Styles */
+        .top-bar {
+            background-color: #0056b3;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .top-bar-contact, .top-bar-social {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .top-bar-contact a, .top-bar-social a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .top-bar-contact a:hover, .top-bar-social a:hover {
+            color: #d1d1d1;
+        }
+        
+        .top-bar-contact i, .top-bar-social i {
+            margin-right: 5px;
+        }
+
+
+        /* Header */
+        header.full-width-header {
+            width: 100%;
+            background-color: #fff;
+            padding: 20px 20px;
+            box-shadow: none;
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-logo-container img {
+            height: 120px;
+        }
+
+        .header-text-container {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .header-text-container h1 {
+            font-size: 2.5rem;
+            margin: 0 0 5px 0;
+        }
+
+        .header-text-container p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .header-buttons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-buttons a {
+            text-decoration: underline;
+            color: #6a6a6a;
+            padding: 40px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-buttons a:hover {
+            text-decoration: underline;
+        }
+
+        .header-buttons a img {
+            width: 25px;
+            height: 25px;
+            margin-right: 8px;
+        }
+
+        .header-buttons .give-button {
+            background-color: #a40035;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            margin-left: 20px;
+        }
+
+        /* Nav Bar */
+        .button-bar {
+            width: 100%;
+            background: #fff;
+            padding: 0;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            border-bottom: 2px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+           
+        }
+
+        .button-bar a{
+            text-decoration: none;
+            color: black;
+        }
+        .button-bar a:hover{
+            color:#a40035;
+
+        }
+
+        .button-bar button {
+            background: none;
+            border: none;
+            color: #333;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 20px 25px;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .button-bar button:hover {
+            color: #a40035;
+        }
+
+        .button-bar button.active {
+            color: #a40035;
+        }
+
+        .button-bar button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #a40035;
+        }
+        
+        /* The entire menu line containing the icon and dropdown */
+        .menu-line {
+            position: relative;
+            margin-left: auto;
+            display: none; 
+        }
+
+        .menu-icon {
+            width: 28px;
+            height: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            margin: 20px;
+        }
+        .menu-icon div {
+            height: 4px;
+            background-color: #333;
+            border-radius: 2px;
+            transition: background-color 0.3s ease;
+        }
+        .menu-icon:hover div {
+            background-color: #a40035;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 65px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            flex-direction: column;
+            min-width: 160px;
+            z-index: 1000;
+        }
+        .dropdown-menu a {
+            padding: 12px 16px;
+            display: block;
+            text-decoration: none;
+            font-weight: 600;
+            color: #333;
+        }
+        .dropdown-menu a:hover {
+            background-color: #f0e9db;
+        }
+        .show {
+            display: flex;
+        }
+
+        /* Hero Slider Custom Styles */
+        .hero-slider {
+            width: 100%;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .singleSlide {
+            position: relative;
+            height: 350px;
+        }
+        .singleSlide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5); /* This is the translucent black overlay */
+            z-index: 1;
+        }
+        .itemBg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        .slider-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-content-one {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            width: 80%;
+            z-index: 2;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .slider-text-info h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .slider-text-info p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Owl Carousel Custom Navigation */
+        .owl-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+            z-index: 3;
+        }
+        .owl-prev, .owl-next {
+            font-size: 2rem;
+            color: white;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        .owl-prev:hover, .owl-next:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+
+         .welcome-section {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 50px;
+        max-width: 1200px;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
+    .welcome-content {
+        flex: 1;
+        margin-right: 50px;
+    }
+    .welcome-image {
+        flex: 1;
+        max-width: 500px;
+        margin-left: 20px;
+    }
+    .welcome-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+    h2 span {
+        color: #0055ff;
+        display: block;
+    }
+    .welcome-content p {
+        font-size: 1.1em;
+        line-height: 1.6;
+        color: #555;
+    }
+    .know-more-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 25px;
+        background-color: #0055ff;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+    .know-more-btn:hover {
+        background-color: #0044cc;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+        .welcome-section {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .welcome-content {
+            margin-right: 0;
+            margin-bottom: 30px;
+        }
+        .welcome-image {
+            margin-left: 0;
+        }
+    }
+
+
+
+     .footer_area {
+            background-color: #212121;
+            color: #ccc;
+            padding: 50px 20px 20px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        .footer-col {
+            flex: 1 1 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            height: 2px;
+            width: 50px;
+            background-color: #a40035;
+        }
+        
+        .footer-col .logo {
+            width: 150px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-col p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            background-color: #3b5998;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a.linkedin { background-color: #0077b5; }
+        .social-icons a.facebook { background-color: #3b5998; }
+        .social-icons a.youtube { background-color: #cd201f; }
+        .social-icons a.twitter { background-color: #1da1f2; }
+        
+        .social-icons a:hover {
+            background-color: #a40035;
+        }
+
+        .footer-links li {
+            list-style: none;
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #a40035;
+        }
+
+        .footer-contact li, .footer-reach li {
+            list-style: none;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        .footer-contact i, .footer-reach i {
+            margin-right: 10px;
+            color: #a40035;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: #999;
+        }
+        
+        .footer-bottom a {
+            color: #a40035;
+            text-decoration: none;
+        }
+        
+        /* Scroll to top button */
+        #scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: #a40035;
+            color: #fff;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 999;
+            transition: opacity 0.3s;
+        }
+
+        #scroll-to-top:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+            }
+        }
+
+        /* Modal Pop-up Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+        
+        .modal-content {
+            background-image: url('images/toppers_bg.webp');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            padding: 30px;
+            width: 80%;
+            max-width: 500px;
+            position: relative;
+            margin: 15% auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            text-align: center;
+            color: white;
+        }
+        
+        .modal-content h2 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 0;
+            text-shadow: 2px 2px 4px black;
+        }
+        
+        .modal-students {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .student-profile img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+        
+        .student-profile h4 {
+            margin: 10px 0 5px;
+        }
+        
+        .modal-content .message {
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        .close-btn {
+            background-color: #a40035;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+        
+        .close-btn:hover {
+            background-color: #8b002c;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="top-bar-contact">
+        <a href="tel:+917349640856"><i class="fas fa-phone-alt"></i>+91-7349640856</a>
+        <a href="mailto:yenepoyafgcollege@gmail.com"><i class="fas fa-envelope"></i>yenepoyafgcollege@gmail.com</a>
+    </div>
+    <div class="top-bar-social">
+        <a href="https://www.facebook.com/people/The-Yenepoya-college/61558376557524/"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/company/the-yenepoyacollege/"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/tyc_yenepoya"><i class="fab fa-instagram"></i></a>
+        <a href="https://api.whatsapp.com/send?phone=7349640856&text=Hello%20Yenepoya%20Degree%20College%2C%20I%20like%20to%20know%20more%20about%20BCA"><i class="fab fa-whatsapp"></i></a>
+    </div>
+</div>
+
+<header class="full-width-header">
+    <div class="header-logo-container">
+       <a href="homepage1.html"><img src="images/YENEPOYA_LOGO.webp" alt="Yenepoya College Logo" /></a> 
+    </div>
+    <div class="header-text-container">
+        <h1><b>THE YENEPOYA COLLEGE</b></h1>
+        <p>(Sponsored by Islamic Academy of Education) <br>
+            <b>Aproved by Govt. of Karnataka and AICTE New Delhi, Affiliated to Mangalore University</b></p>
+    </div>
+    <div class="header-buttons">
+        <a href="loginpage (1).html" id="loginLogoutLink">
+            <img src="images/login.png" alt="login">
+        </a>
+    </div>
+</header>
+
+<div class="button-bar">
+    <button class="active">Home</button>
+    <button><a href="aboutus.html">About us</a></button>
+    <button><a href="academic.html">Academics</a></button>
+    <button><a href="admission.html">Admissions</a></button>
+    <button><a href="research.html">Research</a></button>
+    <button id="registerButton"><a href="register2.html">Register</a></button>
+    
+    <nav class="menu-line" id="adminMenuLine">
+        <div class="menu-icon" onclick="toggleDropdownMenu()" title="Menu">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="view_students.php">View Students 🧑‍🎓</a>
+            <a href="update4.html">Update Student ✏️</a>
+            <a href="delete5.html">Delete Student 🗑️</a>
+        </div>
+    </nav>
+</div>
+
+
+<div class="hero-slider">
+    <div class="hero-slider-active owl-carousel">
+
+        <div class="singleSlide">
+            <div class="itemBg">
+                <img src="images/campus2.webp" alt="Campus Image" class="w-100 slider-img">
+            </div>
+            <div class="container">
+                <div class="hero-content-one">
+                    <div class="slider-text-info">
+                        <h1><span>CAMPUS </span></h1>
+                        <p class="text-white fs-6 justify">The campus serves as a student's second home, shaping not only their educational experience but also their overall well-being. A conducive campus environment promotes holistic development, encourages exploration, and cultivates a sense of belonging essential for students to thrive academically and personally.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="singleSlide">
+            <div class="itemBg">
+                <img src="images/students2.webp" alt="Study Image" class="w-100 slider-img">
+            </div>
+            <div class="container">
+                <div class="hero-content-one">
+                    <div class="slider-text-info">
+                        <h1><span>JOURNEY</span></h1>
+                        <p class="text-white fs-6">In the world of programming, every line of code is a stroke of creativity. Embrace the journey, explore the possibilities, and enjoy the thrill of turning ideas into digital reality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="singleSlide">
+            <div class="itemBg">
+                <img src="images/clgstu.webp" alt="Campus View" class="w-100 slider-img">
+            </div>
+            <div class="container">
+                <div class="hero-content-one">
+                    <div class="slider-text-info">
+                        <h1><span>CAMPUS</span></h1>
+                        <p class="text-white fs-6 justify">The campus serves as a student's second home, shaping not only their educational experience but also their overall well-being. A conducive campus environment promotes holistic development, encourages exploration, and cultivates a sense of belonging essential for students to thrive academically and personally.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="singleSlide">
+            <div class="itemBg">
+                <img src="images/class.webp" alt="Teachers and Students" class="w-100 slider-img">
+            </div>
+            <div class="container">
+                <div class="hero-content-one">
+                    <div class="slider-text-info">
+                        <h1><span>TEACHERS AND STUDENTS</span></h1>
+                        <p class="text-white fs-6 justify">The synergy between faculty and students is the heartbeat of educational excellence. By cultivating meaningful connections, we create a supportive ecosystem where knowledge is shared, challenges are overcome, and aspirations are realized, shaping the leaders and innovators of tomorrow.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="singleSlide">
+            <div class="itemBg">
+                <img src="images/Students.webp" alt="Programming Journey" class="w-100 slider-img">
+            </div>
+            <div class="container">
+                <div class="hero-content-one">
+                    <div class="slider-text-info">
+                        <h1><span>JOURNEY</span></h1>
+                        <p class="text-white fs-6">In the world of programming, every line of code is a stroke of creativity. Embrace the journey, explore the possibilities, and enjoy the thrill of turning ideas into digital reality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="welcome-section">
+    <div class="welcome-content">
+        <h2>Welcome To <br><span>The Yenepoya College</span></h2>
+        <p>In 2021, The Yenepoya College, nestled in the scenic Moodabidri, Mangaluru, Karnataka, continued its tradition of academic excellence in Technology and Management. Established in 2021 and owned by the Islamic Academy of Education within the esteemed Yenepoya Group of Institutions, the college thrived as a beacon of quality education.</p>
+        <p>Our commitment to academic excellence, supported by a dedicated faculty and modern infrastructure, positioned The Yenepoya College prominently in Karnataka's educational landscape. As a leader in technological and managerial education in Mangaluru, the college distinguished itself with a harmonious blend of architectural brilliance and functional values.</p>
+        <a href="#" class="know-more-btn">KNOW MORE</a>
+    </div>
+    <div class="welcome-image">
+        <img src="images/ground.webp" alt="The Yenepoya College Campus">
+    </div>
+</div>
+
+<footer class="footer_area">
+        <div class="footer-container">
+            <div class="footer-col">
+                <img src="images/YENEPOYA_LOGO.webp" alt="Yenepoya College Logo" class="logo">
+                <p>Established in 2021 and owned by the Islamic Academy of Education within the esteemed Yenepoya Group of Institutions, the college thrived as a beacon of quality education.</p>
+                <h4>Follow Us On</h4>
+                <ul class="social-icons">
+                    <li><a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+                    <li><a href="#" class="youtube"><i class="fab fa-youtube"></i></a></li>
+                    <li><a href="#" class="twitter"><i class="fab fa-twitter"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>QUICK LINKS</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Mangalore University</a></li>
+                    <li><a href="#">UUCMS</a></li>
+                    <li><a href="#">Islamic Education Trust</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>GET IN TOUCH</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-mobile-alt"></i> Mobile No: +91-7349640856</li>
+                    <li><i class="fas fa-phone-alt"></i> Telephone No: 08258-262733, 262713</li>
+                    <li><i class="fas fa-envelope"></i> Email: yenepoyafgcollege@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Address: N.H.13,Thodar,Moodbidri-574225,Mangalore,D.K. (Sponsored by Islamic Academy of Education)</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>HOW TO REACH</h4>
+                <ul class="footer-reach">
+                    <li><i class="fas fa-bus"></i> Nearest Bus Station:<br>Moodbidri Bus Stand (4.5 km)</li>
+                    <li><i class="fas fa-train"></i> Nearest Railway Station:<br>Mangalore Railway Station (31 km)</li>
+                    <li><i class="fas fa-plane"></i> Nearest Airport:<br>Mangalore Airport (20 km)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright © 2024 The Yenepoya College.Designed by <a href="#">PomContra</a></p>
+        </div>
+    </footer>
+    
+    <div id="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        const scrollToTopBtn = document.getElementById('scroll-to-top');
+
+        // Show/hide the button based on scroll position
+        window.onscroll = function() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                scrollToTopBtn.style.display = 'flex';
+            } else {
+                scrollToTopBtn.style.display = 'none';
+            }
+        };
+
+        // Scroll to the top when the button is clicked
+        scrollToTopBtn.addEventListener('click', function() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        });
+    </script>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+<script>
+    $(document).ready(function(){
+        $(".hero-slider-active.owl-carousel").owlCarousel({
+            loop: true,
+            margin: 0,
+            nav: true,
+            dots: true,
+            items: 1,
+            autoplay: true,
+            autoplayTimeout: 5000,
+            smartSpeed: 800,
+            navText: ["<i class='fa fa-angle-left'></i>", "<i class='fa fa-angle-right'></i>"]
+        });
+    });
+
+    function toggleDropdownMenu() {
+        document.getElementById('dropdownMenu').classList.toggle('show');
+    }
+    window.onclick = function(event) {
+        const menu = document.getElementById('dropdownMenu');
+        const icon = document.querySelector('.menu-icon');
+        if (!menu.contains(event.target) && !icon.contains(event.target)) {
+            menu.classList.remove('show');
+        }
+    };
+
+
+    // Check for login state on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        const adminMenuLine = document.getElementById('adminMenuLine');
+        const registerButton = document.getElementById('registerButton');
+        const loginLogoutLink = document.getElementById('loginLogoutLink');
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+        // Check if the user is logged in
+        if (isLoggedIn === 'true') {
+            // If logged in, show the admin menu and the register button
+            adminMenuLine.style.display = 'block';
+            registerButton.style.display = 'block';
+            // Change the login link to a logout link
+            loginLogoutLink.innerHTML = '<img src="images/login.png" alt="logout"><span>Logout</span>';
+            loginLogoutLink.href = '#'; // Prevent redirect and handle with JS
+            loginLogoutLink.addEventListener('click', () => {
+                // Clear the login flag
+                localStorage.removeItem('isLoggedIn');
+                // Redirect to the login page
+                window.location.href = 'loginpage (1).html';
+            });
+        } else {
+            // If not logged in, ensure both the admin menu and register button are hidden
+            adminMenuLine.style.display = 'none';
+            registerButton.style.display = 'none';
+        }
+    });
+
+</script>
+
+</body>
+</html>
